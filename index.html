@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CARRY-ON EXPRESS · 3D Airport Rhythm Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: rgba(11, 18, 36, 0.84);
+      --border: rgba(56, 189, 248, 0.28);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --gold: #fde047;
+      --blue: #2563eb;
+      --green: #34d399;
+      --red: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #canvas-wrap { position: fixed; inset: 0; z-index: 1; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* Top Airport Departure Board HUD */
+    #hud {
+      position: fixed; top: 18px; left: 20px; right: 20px; z-index: 10;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      pointer-events: none;
+    }
+    .board {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .flight-badge {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .flight-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--amber), #ea580c);
+      color: #090d16; padding: 4px 9px; border-radius: 7px;
+    }
+    .flight-meta { display: flex; flex-direction: column; gap: 2px; }
+    .flight-title { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+    .flight-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    .score-board {
+      display: flex; align-items: center; gap: 22px;
+    }
+    .stat { display: flex; flex-direction: column; align-items: flex-end; }
+    .stat-label { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px; font-weight: 800; line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    #score-val { color: var(--text); }
+    #combo-val { color: var(--cyan); }
+    #acc-val { color: var(--amber); font-size: 18px; }
+
+    /* Fever & Progress Bar */
+    #progress-wrap {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
+      width: min(520px, 68vw); z-index: 10; pointer-events: none;
+      display: flex; flex-direction: column; gap: 6px; align-items: center;
+    }
+    .bar-track {
+      width: 100%; height: 6px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.22); overflow: hidden;
+    }
+    #song-progress {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      transition: width 0.08s linear;
+    }
+    #fever-banner {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 13px;
+      letter-spacing: 0.16em; padding: 4px 14px; border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #0b1020; opacity: 0; transform: translateY(-6px) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.65);
+    }
+    #fever-banner.active { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Center-top Judgment Feedback */
+    #judge-pop {
+      position: fixed; top: 24%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+      z-index: 12; pointer-events: none; opacity: 0;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 30px;
+      letter-spacing: 0.1em; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    #judge-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+
+    /* PA Subtitle Ticker */
+    #pa-ticker {
+      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+      z-index: 12; pointer-events: none;
+      background: rgba(8, 13, 27, 0.86); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px; padding: 7px 18px;
+      font-size: 13px; color: #fef3c7; letter-spacing: 0.03em;
+      opacity: 0; transition: opacity 0.25s ease;
+      white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    #pa-ticker.show { opacity: 1; }
+
+    /* Bottom Touch & Keyboard Controls Bar */
+    #controls-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 15; display: flex; gap: 10px; align-items: center;
+    }
+    .ctrl-btn {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text); border-radius: 12px; padding: 10px 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+      cursor: pointer; backdrop-filter: blur(8px);
+      transition: background 0.1s, transform 0.08s, border-color 0.1s;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); background: rgba(30, 41, 59, 0.92); }
+    .ctrl-btn:active, .ctrl-btn.lit {
+      background: rgba(56, 189, 248, 0.28); border-color: var(--gold);
+      transform: translateY(2px);
+    }
+    .ctrl-btn.jump { border-color: rgba(245, 158, 11, 0.65); color: #fde68a; padding: 10px 24px; }
+    .ctrl-btn.auto-on { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.18); }
+
+    /* Fullscreen Start & End Boarding Pass Modals */
+    .overlay {
+      position: fixed; inset: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(15, 25, 52, 0.72), rgba(5, 8, 18, 0.92));
+      backdrop-filter: blur(10px);
+      transition: opacity 0.35s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .card {
+      width: min(600px, 92vw);
+      background: rgba(11, 18, 36, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 22px; padding: 28px 32px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.36); color: var(--cyan);
+    }
+    .pill.gold { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .pill.green { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); color: var(--green); }
+    h1 {
+      font-size: clamp(32px, 5vw, 44px); font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 15%, #38bdf8 60%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .desc { font-size: 14.5px; line-height: 1.55; color: #cbd5e1; }
+    .keys-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px; padding: 12px 14px; font-size: 13px;
+    }
+    .keys-grid b { color: var(--cyan); font-family: 'JetBrains Mono', monospace; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .primary-btn {
+      flex: 1; min-width: 190px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #ffffff; border: none; border-radius: 14px;
+      padding: 14px 22px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em;
+      cursor: pointer; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .primary-btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
+    .secondary-btn {
+      background: rgba(245, 158, 11, 0.16); color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 14px;
+      padding: 14px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .secondary-btn:hover { background: rgba(245, 158, 11, 0.28); }
+    .status-line {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .rank-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 16px 22px;
+    }
+    .rank-letter {
+      font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 800;
+      color: var(--gold); line-height: 1; text-shadow: 0 0 28px rgba(250, 204, 21, 0.55);
+    }
+    .result-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;
+    }
+    .res-cell {
+      background: rgba(15, 23, 42, 0.72); border-radius: 10px; padding: 10px 6px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .res-cell .n { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; }
+    .res-cell .l { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; margin-top: 2px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- Top Departure Board HUD -->
+  <div id="hud">
+    <div class="board flight-badge">
+      <div class="flight-code">FLIGHT 2047</div>
+      <div class="flight-meta">
+        <div class="flight-title">CARRY-ON EXPRESS</div>
+        <div class="flight-sub" id="hud-bpm">TERMINAL 3 · 128 BPM · HYPER3D + ELEVENLABS</div>
+      </div>
+    </div>
+    <div class="board score-board">
+      <div class="stat">
+        <span class="stat-label">ACCURACY</span>
+        <span class="stat-val" id="acc-val">100%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">COMBO</span>
+        <span class="stat-val" id="combo-val">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-val" id="score-val">000000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress & Fever Status -->
+  <div id="progress-wrap">
+    <div class="bar-track"><div id="song-progress"></div></div>
+    <div id="fever-banner">BOARDING FEVER · 4X MULTIPLIER</div>
+  </div>
+
+  <!-- Center Judgment Callout -->
+  <div id="judge-pop">PERFECT</div>
+
+  <!-- Airport PA Subtitle Bar -->
+  <div id="pa-ticker">PA · Attention passengers. Carry-On Express is now boarding!</div>
+
+  <!-- Interactive Controls Bar -->
+  <div id="controls-bar">
+    <button class="ctrl-btn" id="btn-l0" data-lane="0">A / ← LEFT</button>
+    <button class="ctrl-btn" id="btn-l1" data-lane="1">S / ↓ MID</button>
+    <button class="ctrl-btn" id="btn-l2" data-lane="2">D / → RIGHT</button>
+    <button class="ctrl-btn jump" id="btn-jump">SPACE JUMP</button>
+    <button class="ctrl-btn" id="btn-auto" title="Toggle Auto-Pilot">AUTO: OFF</button>
+  </div>
+
+  <!-- Start Boarding Modal -->
+  <div class="overlay" id="start-overlay">
+    <div class="card">
+      <div class="tag-row">
+        <span class="pill">CHROMA AWARDS S2 · MUSIC &amp; RHYTHM</span>
+        <span class="pill gold">HYPER3D RODIN 3D</span>
+        <span class="pill green">ELEVENLABS 3-TOOL AUDIO</span>
+      </div>
+      <h1>CARRY-ON EXPRESS</h1>
+      <p class="desc">
+        Race your sticker-bombed carry-on suitcase down Midnight Terminal 3's neon baggage conveyor!
+        Lock onto the <b>128 BPM</b> groove—glide through glowing <b>X-Ray Beat Gates</b>, leap over caution barriers,
+        dodge rogue luggage carts, and trigger <b>BOARDING FEVER</b> as the jet swoops overhead.
+      </p>
+      <div class="keys-grid">
+        <div><b>A / S / D</b> or <b>← / →</b> — Switch Conveyor Lane</div>
+        <div><b>SPACE</b> or <b>↑</b> — Beat Jump Over Barriers</div>
+        <div><b>P</b> — Toggle Auto-Pilot Showcase</div>
+        <div><b>TOUCH / CLICK</b> — Tap Bottom Lane Buttons</div>
+      </div>
+      <div class="btn-row">
+        <button class="primary-btn" id="btn-play" disabled>LOADING 3D TERMINAL...</button>
+        <button class="secondary-btn" id="btn-autoplay" disabled>AUTO-PILOT DEMO</button>
+      </div>
+      <div class="status-line">
+        <span id="load-status">Loading 4 Hyper3D Rodin PBR .glb assets &amp; ElevenLabs audio...</span>
+        <span id="asset-count">0 / 4 GLB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- End-of-Flight Boarding Pass Summary -->
+  <div class="overlay hidden" id="end-overlay">
+    <div class="card">
+      <div class="tag-row">
+        <span class="pill gold">BOARDING PASS · FLIGHT 2047 COMPLETE</span>
+        <span class="pill">CARRY-ON EXPRESS</span>
+      </div>
+      <div class="rank-box">
+        <div>
+          <div class="stat-label" style="font-size:12px;">FINAL SCORE</div>
+          <div id="final-score" style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;">000000</div>
+          <div id="final-sub" style="font-size:13px;color:#cbd5e1;margin-top:4px;">Max Combo: 0 · Accuracy: 100%</div>
+        </div>
+        <div class="rank-letter" id="final-rank">S</div>
+      </div>
+      <div class="result-grid">
+        <div class="res-cell"><div class="n" id="res-perf" style="color:#34d399;">0</div><div class="l">PERFECT</div></div>
+        <div class="res-cell"><div class="n" id="res-great" style="color:#38bdf8;">0</div><div class="l">GREAT</div></div>
+        <div class="res-cell"><div class="n" id="res-miss" style="color:#fb7185;">0</div><div class="l">MISS</div></div>
+        <div class="res-cell"><div class="n" id="res-combo" style="color:#fde047;">0</div><div class="l">MAX COMBO</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="primary-btn" id="btn-replay">FLY AGAIN</button>
+        <button class="secondary-btn" id="btn-replay-auto">WATCH AUTO-PILOT RUN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

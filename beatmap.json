@@ -1,0 +1,1243 @@
+{
+  "title": "Carry-On Express",
+  "trackName": "Boarding Gate Bounce (ElevenLabs Music v2.5)",
+  "bpm": 128.31,
+  "spb": 0.4676,
+  "phase": 0.0935,
+  "duration": 76.0,
+  "feverWindows": [
+    {
+      "start": 25.345,
+      "end": 40.309,
+      "label": "BOARDING FEVER"
+    },
+    {
+      "start": 51.532,
+      "end": 74.5,
+      "label": "FINAL TAKEOFF"
+    }
+  ],
+  "beats": [
+    0.094,
+    0.561,
+    1.029,
+    1.496,
+    1.964,
+    2.432,
+    2.899,
+    3.367,
+    3.835,
+    4.302,
+    4.77,
+    5.237,
+    5.705,
+    6.173,
+    6.64,
+    7.108,
+    7.575,
+    8.043,
+    8.511,
+    8.978,
+    9.446,
+    9.914,
+    10.381,
+    10.849,
+    11.316,
+    11.784,
+    12.252,
+    12.719,
+    13.187,
+    13.655,
+    14.122,
+    14.59,
+    15.057,
+    15.525,
+    15.993,
+    16.46,
+    16.928,
+    17.396,
+    17.863,
+    18.331,
+    18.798,
+    19.266,
+    19.734,
+    20.201,
+    20.669,
+    21.137,
+    21.604,
+    22.072,
+    22.539,
+    23.007,
+    23.475,
+    23.942,
+    24.41,
+    24.877,
+    25.345,
+    25.813,
+    26.28,
+    26.748,
+    27.216,
+    27.683,
+    28.151,
+    28.618,
+    29.086,
+    29.554,
+    30.021,
+    30.489,
+    30.957,
+    31.424,
+    31.892,
+    32.359,
+    32.827,
+    33.295,
+    33.762,
+    34.23,
+    34.698,
+    35.165,
+    35.633,
+    36.1,
+    36.568,
+    37.036,
+    37.503,
+    37.971,
+    38.439,
+    38.906,
+    39.374,
+    39.841,
+    40.309,
+    40.777,
+    41.244,
+    41.712,
+    42.18,
+    42.647,
+    43.115,
+    43.582,
+    44.05,
+    44.518,
+    44.985,
+    45.453,
+    45.92,
+    46.388,
+    46.856,
+    47.323,
+    47.791,
+    48.259,
+    48.726,
+    49.194,
+    49.661,
+    50.129,
+    50.597,
+    51.064,
+    51.532,
+    52.0,
+    52.467,
+    52.935,
+    53.402,
+    53.87,
+    54.338,
+    54.805,
+    55.273,
+    55.741,
+    56.208,
+    56.676,
+    57.143,
+    57.611,
+    58.079,
+    58.546,
+    59.014,
+    59.482,
+    59.949,
+    60.417,
+    60.884,
+    61.352,
+    61.82,
+    62.287,
+    62.755,
+    63.223,
+    63.69,
+    64.158,
+    64.625,
+    65.093,
+    65.561,
+    66.028,
+    66.496,
+    66.963,
+    67.431,
+    67.899,
+    68.366,
+    68.834,
+    69.302,
+    69.769,
+    70.237,
+    70.704,
+    71.172,
+    71.64,
+    72.107,
+    72.575,
+    73.043,
+    73.51,
+    73.978,
+    74.445,
+    74.913,
+    75.381,
+    75.848
+  ],
+  "events": [
+    {
+      "t": 2.899,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 3.835,
+      "lane": 2,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 4.77,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 5.705,
+      "lane": 2,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 6.64,
+      "lane": 2,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 7.575,
+      "lane": 1,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 8.511,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 9.446,
+      "lane": 1,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 10.381,
+      "lane": 1,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 10.381,
+      "lane": 2,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 10.849,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 11.316,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 11.784,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 12.252,
+      "lane": 0,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 12.252,
+      "lane": 2,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 12.719,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 13.187,
+      "lane": 2,
+      "type": "jump",
+      "section": "sprint"
+    },
+    {
+      "t": 13.655,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 14.122,
+      "lane": 2,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 14.122,
+      "lane": 0,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 14.59,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 15.057,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 15.525,
+      "lane": 0,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 15.993,
+      "lane": 1,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 15.993,
+      "lane": 0,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 16.46,
+      "lane": 0,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 16.928,
+      "lane": 2,
+      "type": "jump",
+      "section": "sprint"
+    },
+    {
+      "t": 17.396,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 17.863,
+      "lane": 1,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 17.863,
+      "lane": 2,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 18.331,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 18.798,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 19.266,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 19.734,
+      "lane": 0,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 19.734,
+      "lane": 2,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 20.201,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 20.669,
+      "lane": 2,
+      "type": "jump",
+      "section": "sprint"
+    },
+    {
+      "t": 21.137,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 21.604,
+      "lane": 2,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 21.604,
+      "lane": 0,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 22.072,
+      "lane": 2,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 22.539,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 23.007,
+      "lane": 0,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 23.475,
+      "lane": 1,
+      "type": "gate",
+      "section": "sprint"
+    },
+    {
+      "t": 23.475,
+      "lane": 0,
+      "type": "cart",
+      "section": "sprint"
+    },
+    {
+      "t": 23.942,
+      "lane": 0,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 24.41,
+      "lane": 2,
+      "type": "jump",
+      "section": "sprint"
+    },
+    {
+      "t": 24.877,
+      "lane": 1,
+      "type": "note",
+      "section": "sprint"
+    },
+    {
+      "t": 25.345,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 25.345,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 25.813,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 26.28,
+      "lane": 2,
+      "type": "jump",
+      "section": "fever1"
+    },
+    {
+      "t": 26.748,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 27.216,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 27.216,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 27.683,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 28.151,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 28.618,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 29.086,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 29.086,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 29.554,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 30.021,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever1"
+    },
+    {
+      "t": 30.489,
+      "lane": 0,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 30.957,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 30.957,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 31.424,
+      "lane": 0,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 31.892,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 32.359,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 32.827,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 32.827,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 33.295,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 33.762,
+      "lane": 2,
+      "type": "jump",
+      "section": "fever1"
+    },
+    {
+      "t": 34.23,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 34.698,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 34.698,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 35.165,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 35.633,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 36.1,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 36.568,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 36.568,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 37.036,
+      "lane": 2,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 37.503,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever1"
+    },
+    {
+      "t": 37.971,
+      "lane": 0,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 38.439,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 38.439,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever1"
+    },
+    {
+      "t": 38.906,
+      "lane": 0,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 39.374,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever1"
+    },
+    {
+      "t": 39.841,
+      "lane": 1,
+      "type": "note",
+      "section": "fever1"
+    },
+    {
+      "t": 40.309,
+      "lane": 1,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 41.244,
+      "lane": 2,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 41.244,
+      "lane": 1,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 41.712,
+      "lane": 2,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 42.18,
+      "lane": 0,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 43.115,
+      "lane": 2,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 43.115,
+      "lane": 1,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 43.582,
+      "lane": 2,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 44.05,
+      "lane": 2,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 44.985,
+      "lane": 1,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 44.985,
+      "lane": 0,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 45.453,
+      "lane": 0,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 45.92,
+      "lane": 1,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 46.856,
+      "lane": 2,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 46.856,
+      "lane": 1,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 47.323,
+      "lane": 1,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 47.791,
+      "lane": 1,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 48.726,
+      "lane": 2,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 48.726,
+      "lane": 1,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 49.194,
+      "lane": 2,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 49.661,
+      "lane": 0,
+      "type": "gate",
+      "section": "bridge"
+    },
+    {
+      "t": 50.597,
+      "lane": 2,
+      "type": "jump",
+      "section": "bridge"
+    },
+    {
+      "t": 50.597,
+      "lane": 1,
+      "type": "cart",
+      "section": "bridge"
+    },
+    {
+      "t": 51.064,
+      "lane": 2,
+      "type": "note",
+      "section": "bridge"
+    },
+    {
+      "t": 51.532,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 51.532,
+      "lane": 0,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 52.0,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 52.467,
+      "lane": 1,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 52.935,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 53.402,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 53.402,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 53.87,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 54.338,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 54.805,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 55.039,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 55.273,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 55.273,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 55.741,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 56.208,
+      "lane": 2,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 56.676,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 57.143,
+      "lane": 0,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 57.143,
+      "lane": 1,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 57.611,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 58.079,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 58.546,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 58.78,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 59.014,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 59.014,
+      "lane": 0,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 59.482,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 59.949,
+      "lane": 1,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 60.417,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 60.884,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 60.884,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 61.352,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 61.82,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 62.287,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 62.521,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 62.755,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 62.755,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 63.223,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 63.69,
+      "lane": 2,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 64.158,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 64.625,
+      "lane": 0,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 64.625,
+      "lane": 1,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 65.093,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 65.561,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 66.028,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 66.262,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 66.496,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 66.496,
+      "lane": 0,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 66.963,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 67.431,
+      "lane": 1,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 67.899,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 68.366,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 68.366,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 68.834,
+      "lane": 0,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 69.302,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 69.769,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 70.003,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 70.237,
+      "lane": 1,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 70.237,
+      "lane": 2,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 70.704,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 71.172,
+      "lane": 2,
+      "type": "jump",
+      "section": "finale"
+    },
+    {
+      "t": 71.64,
+      "lane": 2,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 72.107,
+      "lane": 0,
+      "type": "gate",
+      "section": "finale"
+    },
+    {
+      "t": 72.107,
+      "lane": 1,
+      "type": "cart",
+      "section": "finale"
+    },
+    {
+      "t": 72.575,
+      "lane": 1,
+      "type": "note",
+      "section": "finale"
+    },
+    {
+      "t": 73.043,
+      "lane": 2,
+      "type": "gate",
+      "section": "finale"
+    }
+  ]
+}
