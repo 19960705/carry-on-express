@@ -1,0 +1,1464 @@
+{
+  "title": "Carry-On Express",
+  "trackName": "Carry-On (Original Vocal Track)",
+  "audioUrl": "./audio/track_carryon.mp3",
+  "bpm": 156.5,
+  "spb": 0.7667,
+  "phase": 0.1533,
+  "duration": 132.76,
+  "feverWindows": [
+    {
+      "start": 38.0,
+      "end": 58.0,
+      "label": "BOARDING FEVER"
+    },
+    {
+      "start": 78.0,
+      "end": 96.0,
+      "label": "TURBO BOARDING"
+    },
+    {
+      "start": 108.0,
+      "end": 130.5,
+      "label": "FINAL TAKEOFF"
+    }
+  ],
+  "beats": [
+    2.453,
+    3.22,
+    3.987,
+    4.753,
+    5.52,
+    6.287,
+    7.053,
+    7.82,
+    8.587,
+    9.353,
+    10.12,
+    10.887,
+    11.653,
+    12.42,
+    13.187,
+    13.953,
+    14.72,
+    15.487,
+    16.253,
+    17.02,
+    17.787,
+    18.553,
+    19.32,
+    20.087,
+    20.853,
+    21.62,
+    22.387,
+    23.153,
+    23.92,
+    24.687,
+    25.453,
+    26.22,
+    26.987,
+    27.753,
+    28.52,
+    29.287,
+    30.053,
+    30.82,
+    31.587,
+    32.353,
+    33.12,
+    33.887,
+    34.653,
+    35.42,
+    36.187,
+    36.953,
+    37.72,
+    38.487,
+    39.253,
+    40.02,
+    40.787,
+    41.553,
+    42.32,
+    43.087,
+    43.853,
+    44.62,
+    45.387,
+    46.153,
+    46.92,
+    47.687,
+    48.453,
+    49.22,
+    49.987,
+    50.753,
+    51.52,
+    52.287,
+    53.053,
+    53.82,
+    54.587,
+    55.353,
+    56.12,
+    56.887,
+    57.653,
+    58.42,
+    59.187,
+    59.953,
+    60.72,
+    61.487,
+    62.253,
+    63.02,
+    63.787,
+    64.553,
+    65.32,
+    66.087,
+    66.853,
+    67.62,
+    68.387,
+    69.153,
+    69.92,
+    70.687,
+    71.453,
+    72.22,
+    72.987,
+    73.753,
+    74.52,
+    75.287,
+    76.053,
+    76.82,
+    77.587,
+    78.353,
+    79.12,
+    79.887,
+    80.653,
+    81.42,
+    82.187,
+    82.953,
+    83.72,
+    84.487,
+    85.253,
+    86.02,
+    86.787,
+    87.553,
+    88.32,
+    89.087,
+    89.853,
+    90.62,
+    91.387,
+    92.153,
+    92.92,
+    93.687,
+    94.453,
+    95.22,
+    95.987,
+    96.753,
+    97.52,
+    98.287,
+    99.053,
+    99.82,
+    100.587,
+    101.353,
+    102.12,
+    102.887,
+    103.653,
+    104.42,
+    105.187,
+    105.953,
+    106.72,
+    107.487,
+    108.253,
+    109.02,
+    109.787,
+    110.553,
+    111.32,
+    112.087,
+    112.853,
+    113.62,
+    114.387,
+    115.153,
+    115.92,
+    116.687,
+    117.453,
+    118.22,
+    118.987,
+    119.753,
+    120.52,
+    121.287,
+    122.053,
+    122.82,
+    123.587,
+    124.353,
+    125.12,
+    125.887,
+    126.653,
+    127.42,
+    128.187,
+    128.953,
+    129.72,
+    130.487
+  ],
+  "events": [
+    {
+      "t": 2.453,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 3.987,
+      "lane": 1,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 5.52,
+      "lane": 0,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 7.053,
+      "lane": 1,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 8.587,
+      "lane": 2,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 10.12,
+      "lane": 0,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 11.653,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 13.187,
+      "lane": 1,
+      "type": "note",
+      "section": "warmup"
+    },
+    {
+      "t": 14.72,
+      "lane": 1,
+      "type": "gate",
+      "section": "warmup"
+    },
+    {
+      "t": 16.253,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 17.02,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 17.787,
+      "lane": 0,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 17.787,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 18.553,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 19.32,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 20.087,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 20.853,
+      "lane": 2,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 20.853,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 21.62,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 22.387,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 23.153,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 23.92,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 23.92,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 24.687,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 25.453,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 26.22,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 26.987,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 26.987,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 27.753,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 28.52,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 29.287,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 30.053,
+      "lane": 0,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 30.053,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 30.82,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 31.587,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 32.353,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 33.12,
+      "lane": 2,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 33.12,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 33.887,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 34.653,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 35.42,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 36.187,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 36.187,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 36.953,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 37.72,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 38.487,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 39.253,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 39.253,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 40.02,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 40.787,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 41.553,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 42.32,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 42.32,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 43.087,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 43.853,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 44.62,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 45.387,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 45.387,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 46.153,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 46.92,
+      "lane": 0,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 47.687,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 48.453,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 48.453,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 49.22,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 49.987,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 50.753,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 51.52,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 51.52,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 52.287,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 53.053,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 53.82,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 54.587,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 54.587,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 55.353,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 56.12,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 56.887,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 57.653,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 57.653,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 58.42,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 59.187,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 59.953,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 60.72,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 60.72,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 61.487,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 62.253,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 63.02,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 63.787,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 63.787,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 64.553,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 65.32,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 66.087,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 66.853,
+      "lane": 0,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 66.853,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 67.62,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 68.387,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 69.153,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 69.92,
+      "lane": 2,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 69.92,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 70.687,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 71.453,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 72.22,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 72.987,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 72.987,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 73.753,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 74.52,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 75.287,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 76.053,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 76.053,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 76.82,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 77.587,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 78.353,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 79.12,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 79.12,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 79.887,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 80.653,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 81.42,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 82.187,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 82.187,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 82.953,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 83.72,
+      "lane": 0,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 84.487,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 85.253,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 85.253,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 86.02,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 86.787,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 87.553,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 88.32,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 88.32,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 89.087,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 89.853,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 90.62,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 91.387,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 91.387,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 92.153,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 92.92,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 93.687,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 94.453,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 94.453,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 95.22,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 95.987,
+      "lane": 0,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 96.753,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 97.52,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 97.52,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 98.287,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 99.053,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 99.82,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 100.587,
+      "lane": 1,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 100.587,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 101.353,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 102.12,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 102.887,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 103.653,
+      "lane": 0,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 103.653,
+      "lane": 2,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 104.42,
+      "lane": 0,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 105.187,
+      "lane": 1,
+      "type": "jump",
+      "section": "groove"
+    },
+    {
+      "t": 105.953,
+      "lane": 2,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 106.72,
+      "lane": 2,
+      "type": "gate",
+      "section": "groove"
+    },
+    {
+      "t": 106.72,
+      "lane": 0,
+      "type": "cart",
+      "section": "groove"
+    },
+    {
+      "t": 107.487,
+      "lane": 1,
+      "type": "note",
+      "section": "groove"
+    },
+    {
+      "t": 108.253,
+      "lane": 0,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 109.02,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 109.403,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 109.787,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 109.787,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 110.553,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 110.937,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 111.32,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 112.087,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 112.47,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 112.853,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 112.853,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 113.62,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 114.003,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 114.387,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 115.153,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 115.537,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 115.92,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 115.92,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 116.687,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 117.07,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 117.453,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 118.22,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 118.603,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 118.987,
+      "lane": 2,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 118.987,
+      "lane": 0,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 119.753,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 120.137,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 120.52,
+      "lane": 0,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 121.287,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 121.67,
+      "lane": 1,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 122.053,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 122.053,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 122.82,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 123.203,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 123.587,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 124.353,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 124.737,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 125.12,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 125.12,
+      "lane": 2,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 125.887,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 126.27,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 126.653,
+      "lane": 1,
+      "type": "jump",
+      "section": "fever"
+    },
+    {
+      "t": 127.42,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 127.803,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 128.187,
+      "lane": 0,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 128.187,
+      "lane": 1,
+      "type": "cart",
+      "section": "fever"
+    },
+    {
+      "t": 128.953,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 129.337,
+      "lane": 0,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 129.72,
+      "lane": 1,
+      "type": "gate",
+      "section": "fever"
+    },
+    {
+      "t": 130.487,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    },
+    {
+      "t": 130.87,
+      "lane": 2,
+      "type": "note",
+      "section": "fever"
+    }
+  ]
+}

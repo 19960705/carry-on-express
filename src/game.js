@@ -346,6 +346,8 @@ let fftData = null;
 const buffers = {};
 let musicSource = null;
 let songStartCtxTime = 0;
+let beatmaps = {};
+let selectedTrackKey = 'carryon';
 let beatmap = null;
 
 async function decodeUrl(key, url) {
@@ -610,9 +612,10 @@ async function initAudio() {
   if (audioCtx.state === 'suspended') {
     await audioCtx.resume();
   }
-  if (!buffers.track) {
+  if (!buffers.track_carryon) {
     await Promise.all([
-      decodeUrl('track', './audio/track_main.mp3'),
+      decodeUrl('track_carryon', './audio/track_carryon.mp3'),
+      decodeUrl('track_bounce', './audio/track_main.mp3'),
       decodeUrl('pa_start', './audio/pa_start.mp3'),
       decodeUrl('pa_fever', './audio/pa_fever.mp3'),
       decodeUrl('pa_combo', './audio/pa_combo.mp3'),
@@ -647,9 +650,14 @@ async function startGame(useAuto = false) {
   startOverlay.classList.add('hidden');
   endOverlay.classList.add('hidden');
 
+  beatmap = beatmaps[selectedTrackKey] || beatmaps.carryon;
+  document.getElementById('hud-bpm').textContent = selectedTrackKey === 'carryon'
+    ? `FLT 2047 · CARRY-ON · ${Math.round(beatmap.bpm)} BPM`
+    : `FLT 2047 · GATE BOUNCE · ${Math.round(beatmap.bpm)} BPM`;
+
   if (musicSource) { try { musicSource.stop(); } catch {} }
   musicSource = audioCtx.createBufferSource();
-  musicSource.buffer = buffers.track;
+  musicSource.buffer = selectedTrackKey === 'carryon' ? buffers.track_carryon : buffers.track_bounce;
   const masterGain = audioCtx.createGain();
   masterGain.gain.value = 0.88;
   musicSource.connect(masterGain).connect(analyser).connect(audioCtx.destination);
@@ -989,12 +997,32 @@ function animate(now) {
 }
 
 // ----------------------------------------------------------------------------
-// 9. BOOTSTRAP: LOAD BEATMAP + ALL 4 HYPER3D RODIN .GLB MODELS
+// 9. BOOTSTRAP: LOAD BOTH BEATMAPS (Carry-On Default + Boarding Gate Bounce) + 4 HYPER3D .GLB MODELS
 // ----------------------------------------------------------------------------
+function selectTrack(key) {
+  selectedTrackKey = key;
+  beatmap = beatmaps[key] || beatmaps.carryon;
+  document.querySelectorAll('#track-selector .track-pill').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.track === key);
+  });
+  const routeBadge = document.getElementById('bp-route-bpm');
+  if (routeBadge && beatmap) {
+    routeBadge.textContent = key === 'carryon' ? 'CARRY-ON · 3 LANES' : `${Math.round(beatmap.bpm)} BPM · 3 LANES`;
+  }
+}
+
+document.querySelectorAll('#track-selector .track-pill').forEach((btn) => {
+  btn.addEventListener('click', () => selectTrack(btn.dataset.track));
+});
+
 async function boot() {
-  const bmRes = await fetch('./beatmap.json');
-  beatmap = await bmRes.json();
-  document.getElementById('hud-bpm').textContent = `FLT 2047 · ${Math.round(beatmap.bpm)} BPM`;
+  const [bmCarry, bmBounce] = await Promise.all([
+    fetch('./beatmap_carryon.json').then((r) => r.json()),
+    fetch('./beatmap.json').then((r) => r.json()),
+  ]);
+  beatmaps = { carryon: bmCarry, bounce: bmBounce };
+  selectTrack('carryon');
+  document.getElementById('hud-bpm').textContent = `FLT 2047 · CARRY-ON · ${Math.round(beatmap.bpm)} BPM`;
 
   // Load all 4 Blender-prepped Hyper3D Rodin 2K PBR .glb assets in parallel!
   await Promise.all([

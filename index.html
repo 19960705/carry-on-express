@@ -374,8 +374,22 @@
     }
     .route-bpm {
       font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
-      color: #0f172a; background: #fde68a; padding: 2px 8px; border-radius: 99px;
+      color: #0f172a; background: #fde68a; padding: 2px 10px; border-radius: 99px;
+      margin-top: 10px;
     }
+    .track-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .track-pill {
+      flex: 1; min-width: 170px; text-align: left;
+      background: var(--paper-dark); color: #334155;
+      border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 7px 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      cursor: pointer; transition: all 0.12s;
+    }
+    .track-pill.active {
+      background: #0d1320; color: var(--amber); border-color: #0d1320;
+      box-shadow: 0 4px 12px rgba(13, 19, 32, 0.25);
+    }
+    .track-pill small { display: block; font-size: 9px; opacity: 0.78; margin-top: 2px; }
 
     .bp-desc { font-size: 13.5px; line-height: 1.5; color: #334155; }
 
@@ -615,7 +629,7 @@
             </div>
             <div class="route-line">
               <div class="route-dashes"><span class="route-plane">✈</span></div>
-              <div class="route-bpm">128 BPM · 3 LANES</div>
+              <div class="route-bpm" id="bp-route-bpm">CARRY-ON · 3 LANES</div>
             </div>
             <div style="text-align:right;">
               <div class="airport-code">FVR</div>
@@ -628,6 +642,17 @@
             Lock onto the <b>128 BPM</b> beat—glide through <b>X-Ray Gates</b>, leap over caution bars,
             dodge rogue luggage trolleys, and trigger <b>BOARDING FEVER</b> as the jet swoops overhead.
           </p>
+
+          <div class="track-row" id="track-selector">
+            <button class="track-pill active" data-track="carryon">
+              ♪ 01 · CARRY-ON (ORIGINAL)
+              <small>Signature Theme · 2:12 Vocal Track</small>
+            </button>
+            <button class="track-pill" data-track="bounce">
+              ♪ 02 · BOARDING GATE BOUNCE
+              <small>128 BPM Bonus · ElevenLabs Music v2.5</small>
+            </button>
+          </div>
 
           <div class="bp-meta-grid">
             <div class="bp-cell"><div class="lbl">LANE SWITCH</div><div class="val">A · S · D / ← →</div></div>
