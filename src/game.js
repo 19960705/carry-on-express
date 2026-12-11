@@ -47,9 +47,10 @@ let prevScoreStr = '000000';
 // ----------------------------------------------------------------------------
 // 1. THREE.JS SCENE, RENDERER & MIDNIGHT TERMINAL 3 ARCHITECTURE
 // ----------------------------------------------------------------------------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: CAPTURE_MODE });
+renderer.setPixelRatio(CAPTURE_MODE ? 1 : Math.min(window.devicePixelRatio, 2));
+renderer.setSize(CAPTURE_MODE ? 1920 : window.innerWidth, CAPTURE_MODE ? 1080 : window.innerHeight, !CAPTURE_MODE);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -59,7 +60,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x060b18);
 scene.fog = new THREE.FogExp2(0x060b18, 0.0155);
 
-const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 160);
+const camera = new THREE.PerspectiveCamera(52, CAPTURE_MODE ? 16 / 9 : window.innerWidth / window.innerHeight, 0.1, 160);
 camera.position.set(0, 4.2, 8.85);
 camera.lookAt(0, 1.05, -10.5);
 
@@ -738,7 +739,7 @@ window.addEventListener('resize', () => {
 let lastTime = performance.now();
 
 function animate(now) {
-  requestAnimationFrame(animate);
+  if (!CAPTURE_MODE) requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
@@ -755,6 +756,10 @@ function animate(now) {
   }
 
   const songT = audioCtx.currentTime - songStartCtxTime;
+  stepPlaying(songT, dt, idleT);
+}
+
+function stepPlaying(songT, dt, idleT) {
   const dur = beatmap.duration;
   const pct = Math.max(0, Math.min(100, (songT / dur) * 100));
   progEl.style.width = `${pct}%`;
@@ -1046,9 +1051,33 @@ async function boot() {
   btnAutoplay.disabled = false;
   state = 'menu';
 
+  // Deterministic 60fps offline trailer capture API (active only when ?capture=1)
+  function startCapture(trackKey = 'carryon') {
+    selectTrack(trackKey);
+    for (const item of activeEvents) scene.remove(item.mesh);
+    activeEvents = [];
+    for (const p of particles) scene.remove(p.mesh);
+    particles.length = 0;
+    nextSpawnIdx = 0;
+    score = 0; combo = 0; maxCombo = 0;
+    perfects = 0; greats = 0; misses = 0;
+    currentLane = 1; playerX = 0; jumpTimer = 0; jumpBuffer = 0;
+    feverActive = false;
+    paFlags = { fever: false, combo50: false, complete: false };
+    setAutoPilot(true);
+    setLane(1);
+    updateHUD();
+    startOverlay.classList.add('hidden');
+    endOverlay.classList.add('hidden');
+    state = 'playing';
+  }
+  function stepCaptureFrame(songT, dt) {
+    stepPlaying(songT, dt, songT);
+  }
+
   // Expose quick hook for automated trailer recording / QA
-  window.__CARRYON__ = { startGame, setAutoPilot, setLane, triggerJump, getState: () => ({ state, score, combo, perfects, greats, misses, loadedGlbCount }) };
+  window.__CARRYON__ = { startGame, setAutoPilot, setLane, triggerJump, startCapture, stepCaptureFrame, getState: () => ({ state, score, combo, perfects, greats, misses, loadedGlbCount }) };
 }
 
 boot();
-requestAnimationFrame(animate);
+if (!CAPTURE_MODE) requestAnimationFrame(animate);
