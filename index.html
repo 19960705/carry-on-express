@@ -5,216 +5,502 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CARRY-ON EXPRESS · 3D Airport Rhythm Runner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b16;
-      --panel: rgba(11, 18, 36, 0.84);
-      --border: rgba(56, 189, 248, 0.28);
-      --cyan: #38bdf8;
-      --amber: #f59e0b;
-      --gold: #fde047;
-      --blue: #2563eb;
-      --green: #34d399;
-      --red: #fb7185;
-      --text: #f8fafc;
+      --bg: #070b14;
+      --carbon: #0e131f;
+      --carbon-deep: #090c14;
+      --paper: #f4efe6;
+      --paper-dark: #e6dfd1;
+      --ink: #111827;
+      --amber: #ffb800;
+      --amber-hot: #ff8a00;
+      --cyan: #00e5ff;
+      --mint: #10f5a0;
+      --coral: #ff4769;
+      --steel: #334155;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: var(--bg); color: var(--text);
+      background: var(--bg); color: #f8fafc;
       font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     #canvas-wrap { position: fixed; inset: 0; z-index: 1; }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* Top Airport Departure Board HUD */
+    /* ============================================================
+       FEVER X-RAY VIEWFINDER BRACKETS (Corner Lock-On Frame)
+       ============================================================ */
+    #fever-frame {
+      position: fixed; inset: 14px; z-index: 6; pointer-events: none;
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    #fever-frame.active { opacity: 1; }
+    .corner {
+      position: absolute; width: 42px; height: 42px;
+      border-color: var(--amber); border-style: solid; border-width: 0;
+      filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.8));
+    }
+    .corner.tl { top: 0; left: 0; border-top-width: 4px; border-left-width: 4px; }
+    .corner.tr { top: 0; right: 0; border-top-width: 4px; border-right-width: 4px; }
+    .corner.bl { bottom: 0; left: 0; border-bottom-width: 4px; border-left-width: 4px; }
+    .corner.br { bottom: 0; right: 0; border-bottom-width: 4px; border-right-width: 4px; }
+
+    /* ============================================================
+       TOP AIRPORT SOLARI SPLIT-FLAP DEPARTURE HUD
+       ============================================================ */
     #hud {
-      position: fixed; top: 18px; left: 20px; right: 20px; z-index: 10;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      position: fixed; top: 16px; left: 20px; right: 20px; z-index: 12;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
       pointer-events: none;
     }
-    .board {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      border-radius: 14px;
-      padding: 10px 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    .solari-housing {
+      background: linear-gradient(180deg, #151c2c 0%, #0b101b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-top-color: rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
     }
-    .flight-badge {
-      display: flex; align-items: center; gap: 12px;
+    .solari-housing::before {
+      content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      opacity: 0.7;
     }
-    .flight-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800; font-size: 13px; letter-spacing: 0.08em;
-      background: linear-gradient(135deg, var(--amber), #ea580c);
-      color: #090d16; padding: 4px 9px; border-radius: 7px;
-    }
-    .flight-meta { display: flex; flex-direction: column; gap: 2px; }
-    .flight-title { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
-    .flight-sub { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .hud-row { display: flex; align-items: center; gap: 12px; }
 
-    .score-board {
-      display: flex; align-items: center; gap: 22px;
+    /* Wayfinding Amber Flight Plaque */
+    .gate-plaque {
+      background: var(--amber); color: #0a0d14;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      padding: 4px 10px 3px; border-radius: 5px;
+      display: flex; flex-direction: column; align-items: center; line-height: 0.92;
+      box-shadow: 0 2px 12px rgba(255, 184, 0, 0.35);
     }
-    .stat { display: flex; flex-direction: column; align-items: flex-end; }
-    .stat-label { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-    .stat-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 24px; font-weight: 800; line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-    #score-val { color: var(--text); }
-    #combo-val { color: var(--cyan); }
-    #acc-val { color: var(--amber); font-size: 18px; }
+    .gate-plaque small { font-size: 9px; letter-spacing: 0.14em; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+    .gate-plaque strong { font-size: 24px; letter-spacing: 0.02em; }
 
-    /* Fever & Progress Bar */
-    #progress-wrap {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
-      width: min(520px, 68vw); z-index: 10; pointer-events: none;
-      display: flex; flex-direction: column; gap: 6px; align-items: center;
+    .flight-info { display: flex; flex-direction: column; gap: 3px; }
+    .flight-header {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 900;
+      letter-spacing: 0.06em; line-height: 1; color: #fff;
     }
-    .bar-track {
-      width: 100%; height: 6px; border-radius: 99px;
-      background: rgba(148, 163, 184, 0.22); overflow: hidden;
+    .beat-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+      transition: transform 0.06s ease;
+    }
+    .flight-sub-row {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      color: var(--muted); letter-spacing: 0.08em;
+    }
+    /* Real-time 7-bar Web Audio FFT Equalizer */
+    .eq-bars {
+      display: flex; align-items: flex-end; gap: 2.5px; height: 14px; padding-bottom: 1px;
+    }
+    .eq-bar {
+      width: 3px; height: 3px; border-radius: 1.5px;
+      background: linear-gradient(180deg, var(--amber), var(--cyan));
+      transition: height 0.05s linear;
+    }
+
+    /* Flight Path Runway Progress Strip */
+    .flight-path {
+      margin-top: 8px; display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800;
+      color: var(--amber); letter-spacing: 0.1em;
+    }
+    .runway-track {
+      flex: 1; min-width: 155px; height: 4px; background: rgba(148, 163, 184, 0.2);
+      border-radius: 2px; position: relative;
     }
     #song-progress {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, var(--cyan), var(--amber));
-      transition: width 0.08s linear;
+      border-radius: 2px;
     }
+    #plane-marker {
+      position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%);
+      font-size: 13px; color: #fff; text-shadow: 0 0 8px var(--amber);
+      line-height: 1;
+    }
+
+    /* Solari Mechanical Split-Flap Digit Tiles (Scoreboard!) */
+    .score-housing { display: flex; align-items: center; gap: 14px; }
+    .flap-block { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+    .flap-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.16em; color: var(--muted);
+    }
+    .flap-digits { display: flex; gap: 3px; }
+    .flap-tile {
+      width: 24px; height: 34px; border-radius: 4px;
+      background: linear-gradient(180deg, #1b2436 0%, #101622 49%, #090d16 51%, #141c2c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 3px 6px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 800;
+      color: var(--paper); position: relative;
+    }
+    /* Iconic horizontal mechanical hinge seam across middle of every Solari flap! */
+    .flap-tile::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px;
+      background: rgba(0, 0, 0, 0.78); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .flap-tile.amber { color: var(--amber); }
+    .flap-tile.cyan { color: var(--cyan); }
+    .flap-tile.pop { animation: flapTick 0.14s ease-out; }
+    @keyframes flapTick {
+      0% { transform: scaleY(0.82); color: var(--amber); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Fever Multiplier Segmented Gauge */
+    .mult-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .mult-badge {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px;
+      letter-spacing: 0.05em; line-height: 1; padding: 3px 8px; border-radius: 4px;
+      background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+    }
+    .mult-badge.fever {
+      background: var(--amber); color: #090c14; border-color: #ffe58f;
+      box-shadow: 0 0 18px rgba(255, 184, 0, 0.65);
+    }
+    .gauge-segs { display: flex; gap: 3px; }
+    .g-seg {
+      width: 14px; height: 6px; border-radius: 2px;
+      background: rgba(148, 163, 184, 0.22); transition: background 0.15s;
+    }
+    .g-seg.on { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    .g-seg.fever { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+    /* Center-Top BOARDING FEVER Hazard Strip */
     #fever-banner {
-      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 13px;
-      letter-spacing: 0.16em; padding: 4px 14px; border-radius: 99px;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      color: #0b1020; opacity: 0; transform: translateY(-6px) scale(0.95);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.65);
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-14px) scale(0.92);
+      z-index: 14; pointer-events: none; opacity: 0;
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 20px; border-radius: 6px;
+      background: repeating-linear-gradient(-45deg, #ffb800, #ffb800 10px, #f59e0b 10px, #f59e0b 20px);
+      color: #090c14; border: 2px solid #fff3c4;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px;
+      letter-spacing: 0.12em;
+      box-shadow: 0 0 32px rgba(255, 184, 0, 0.7);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 1.3, 0.3, 1);
     }
-    #fever-banner.active { opacity: 1; transform: translateY(0) scale(1); }
+    #fever-banner.active { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
-    /* Center-top Judgment Feedback */
+    /* ============================================================
+       DIEGETIC PRIORITY BAGGAGE TAG COMBO COUNTER (Right Float)
+       ============================================================ */
+    #combo-tag {
+      position: fixed; right: 26px; top: 122px; z-index: 12; pointer-events: none;
+      transform: rotate(-4deg) scale(0.9); opacity: 0;
+      transition: opacity 0.18s ease, transform 0.12s cubic-bezier(0.2, 1.4, 0.3, 1);
+      background: var(--amber); color: #0a0d14;
+      border-radius: 8px 8px 10px 10px;
+      padding: 10px 16px 12px; min-width: 112px; text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.22);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+    }
+    #combo-tag.visible { opacity: 1; transform: rotate(-4deg) scale(1); }
+    #combo-tag.bump { transform: rotate(-2deg) scale(1.14); }
+    .tag-hole {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #0a0e18; border: 2px solid #92400e; margin: 0 auto 5px;
+    }
+    .tag-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.14em; border-bottom: 1.5px solid #0a0d14; padding-bottom: 3px;
+    }
+    #combo-num {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900;
+      line-height: 0.92; margin-top: 4px; letter-spacing: -0.02em;
+    }
+    .tag-foot {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.16em; opacity: 0.8;
+    }
+
+    /* ============================================================
+       KINETIC CLEARANCE JUDGMENT STAMP
+       ============================================================ */
     #judge-pop {
-      position: fixed; top: 24%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
-      z-index: 12; pointer-events: none; opacity: 0;
-      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 30px;
-      letter-spacing: 0.1em; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
-      transition: opacity 0.12s ease, transform 0.12s ease;
+      position: fixed; top: 20%; left: 50%; z-index: 14; pointer-events: none;
+      transform: translate(-50%, -50%) rotate(-3deg) scale(0.75); opacity: 0;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 40px;
+      letter-spacing: 0.08em; padding: 2px 16px;
+      border: 3px solid currentColor; border-radius: 6px;
+      background: rgba(7, 11, 20, 0.72);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.1s ease, transform 0.1s cubic-bezier(0.2, 1.5, 0.3, 1);
     }
-    #judge-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    #judge-pop.show { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1.04); }
 
-    /* PA Subtitle Ticker */
+    /* ============================================================
+       AIRPORT PA TICKER (Warm Terminal LED Marquee)
+       ============================================================ */
     #pa-ticker {
-      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
       z-index: 12; pointer-events: none;
-      background: rgba(8, 13, 27, 0.86); border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 999px; padding: 7px 18px;
-      font-size: 13px; color: #fef3c7; letter-spacing: 0.03em;
-      opacity: 0; transition: opacity 0.25s ease;
+      display: flex; align-items: center; gap: 10px;
+      background: #0b101b; border: 1.5px solid rgba(255, 184, 0, 0.55);
+      border-radius: 6px; padding: 6px 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+      color: #fde68a; letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      opacity: 0; transition: opacity 0.22s ease;
       white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
     }
     #pa-ticker.show { opacity: 1; }
+    .pa-pill {
+      background: var(--amber); color: #0a0d14; font-weight: 800; font-size: 10px;
+      padding: 2px 6px; border-radius: 3px; letter-spacing: 0.1em;
+    }
 
-    /* Bottom Touch & Keyboard Controls Bar */
+    /* ============================================================
+       BOTTOM TACTILE CONVEYOR DECK CONSOLE
+       ============================================================ */
     #controls-bar {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 15; display: flex; gap: 10px; align-items: center;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 15; display: flex; gap: 8px; align-items: center;
+      background: linear-gradient(180deg, #161f31 0%, #0b101b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px; padding: 7px 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
-    .ctrl-btn {
-      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--text); border-radius: 12px; padding: 10px 18px;
-      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
-      cursor: pointer; backdrop-filter: blur(8px);
-      transition: background 0.1s, transform 0.08s, border-color 0.1s;
+    .deck-btn {
+      background: linear-gradient(180deg, #1f2b42 0%, #111827 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-bottom: 3.5px solid #060911;
+      color: #e2e8f0; border-radius: 7px; padding: 8px 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 7px;
+      transition: transform 0.06s, border-color 0.08s, box-shadow 0.08s;
     }
-    .ctrl-btn:hover { border-color: var(--cyan); background: rgba(30, 41, 59, 0.92); }
-    .ctrl-btn:active, .ctrl-btn.lit {
-      background: rgba(56, 189, 248, 0.28); border-color: var(--gold);
-      transform: translateY(2px);
+    .deck-btn .kcap {
+      background: #0a0e18; color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 1px 5px; border-radius: 4px; font-size: 11px;
     }
-    .ctrl-btn.jump { border-color: rgba(245, 158, 11, 0.65); color: #fde68a; padding: 10px 24px; }
-    .ctrl-btn.auto-on { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.18); }
+    .deck-btn.lit {
+      border-color: var(--cyan); color: #fff;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.28), rgba(14, 116, 144, 0.4));
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+      transform: translateY(1px);
+    }
+    .deck-btn.jump {
+      background: repeating-linear-gradient(-45deg, #ffb800, #ffb800 8px, #ea9d00 8px, #ea9d00 16px);
+      color: #090c14; border-color: #fde68a; border-bottom-color: #92400e;
+      padding: 8px 18px;
+    }
+    .deck-btn.jump .kcap { background: #090c14; color: var(--amber); border-color: #090c14; }
+    .deck-btn.jump.lit { transform: translateY(2px); filter: brightness(1.15); box-shadow: 0 0 20px rgba(255, 184, 0, 0.7); }
+    .deck-btn.auto-on {
+      border-color: var(--mint); color: var(--mint);
+      background: rgba(16, 245, 160, 0.15);
+    }
 
-    /* Fullscreen Start & End Boarding Pass Modals */
+    /* ============================================================
+       TACTILE PRINTED AIRLINE BOARDING PASS (Start & End Overlays)
+       ============================================================ */
     .overlay {
       position: fixed; inset: 0; z-index: 30;
       display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(15, 25, 52, 0.72), rgba(5, 8, 18, 0.92));
-      backdrop-filter: blur(10px);
+      background: radial-gradient(circle at 50% 42%, rgba(9, 15, 30, 0.52), rgba(4, 7, 15, 0.88));
+      backdrop-filter: blur(7px);
       transition: opacity 0.35s ease;
     }
     .overlay.hidden { opacity: 0; pointer-events: none; }
-    .card {
-      width: min(600px, 92vw);
-      background: rgba(11, 18, 36, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 22px; padding: 28px 32px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
-      display: flex; flex-direction: column; gap: 18px;
+
+    .boarding-pass {
+      width: min(820px, 94vw);
+      display: grid; grid-template-columns: 1fr 250px;
+      border-radius: 18px; overflow: hidden;
+      background: var(--paper); color: var(--ink);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transform: rotate(-0.6deg);
+      transition: transform 0.35s cubic-bezier(0.2, 1.2, 0.3, 1);
+      position: relative;
     }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.36); color: var(--cyan);
+    .overlay.hidden .boarding-pass { transform: translateY(-30px) rotate(1.5deg) scale(0.95); }
+
+    .bp-main { display: flex; flex-direction: column; }
+    .bp-header {
+      background: #0d1320; color: #fff;
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 4px solid var(--amber);
     }
-    .pill.gold { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
-    .pill.green { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); color: var(--green); }
-    h1 {
-      font-size: clamp(32px, 5vw, 44px); font-weight: 700; line-height: 1.05;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff 15%, #38bdf8 60%, #fbbf24 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .bp-airline {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px;
+      letter-spacing: 0.1em; color: var(--amber);
     }
-    .desc { font-size: 14.5px; line-height: 1.55; color: #cbd5e1; }
-    .keys-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px; padding: 12px 14px; font-size: 13px;
+    .bp-class {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800;
+      background: rgba(255, 184, 0, 0.16); color: var(--amber);
+      border: 1px solid rgba(255, 184, 0, 0.5); padding: 3px 9px; border-radius: 4px;
+      letter-spacing: 0.08em;
     }
-    .keys-grid b { color: var(--cyan); font-family: 'JetBrains Mono', monospace; }
-    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .primary-btn {
-      flex: 1; min-width: 190px;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      color: #ffffff; border: none; border-radius: 14px;
-      padding: 14px 22px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em;
-      cursor: pointer; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45);
-      transition: transform 0.12s ease, filter 0.12s ease;
+    .bp-body { padding: 22px 26px 20px; display: flex; flex-direction: column; gap: 15px; }
+
+    .route-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 12px;
     }
-    .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .primary-btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
-    .secondary-btn {
-      background: rgba(245, 158, 11, 0.16); color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 14px;
-      padding: 14px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
-      transition: background 0.15s;
+    .airport-code {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 54px;
+      line-height: 0.88; color: #0c1220; letter-spacing: -0.01em;
     }
-    .secondary-btn:hover { background: rgba(245, 158, 11, 0.28); }
-    .status-line {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
-      display: flex; justify-content: space-between; align-items: center;
+    .airport-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      color: #64748b; letter-spacing: 0.1em; margin-top: 3px;
     }
-    .rank-box {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(245, 158, 11, 0.18));
-      border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 16px 22px;
+    .route-line {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-    .rank-letter {
-      font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 800;
-      color: var(--gold); line-height: 1; text-shadow: 0 0 28px rgba(250, 204, 21, 0.55);
+    .route-dashes {
+      width: 100%; height: 2px; border-top: 2px dashed #94a3b8; position: relative;
+      display: flex; align-items: center; justify-content: center;
     }
-    .result-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;
+    .route-plane {
+      background: var(--paper); padding: 0 8px; font-size: 20px; color: #2563eb;
+      margin-top: -2px;
     }
-    .res-cell {
-      background: rgba(15, 23, 42, 0.72); border-radius: 10px; padding: 10px 6px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+    .route-bpm {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
+      color: #0f172a; background: #fde68a; padding: 2px 8px; border-radius: 99px;
     }
-    .res-cell .n { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; }
-    .res-cell .l { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; margin-top: 2px; }
+
+    .bp-desc { font-size: 13.5px; line-height: 1.5; color: #334155; }
+
+    .bp-meta-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .bp-cell {
+      background: var(--paper-dark); border-radius: 7px; padding: 8px 10px;
+      border: 1px solid #d6cec0;
+    }
+    .bp-cell .lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800;
+      color: #64748b; letter-spacing: 0.12em;
+    }
+    .bp-cell .val {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 900;
+      color: #0f172a; margin-top: 2px; letter-spacing: 0.03em;
+    }
+
+    .asset-stamps {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    }
+    .astamp {
+      background: #0f172a; color: #38bdf8; padding: 3px 8px; border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .astamp.amber { background: #78350f; color: #fde68a; }
+    .astamp.ok { background: #064e3b; color: #34d399; }
+
+    /* Perforated Tear-Off Boarding Stub (Right Column) */
+    .bp-stub {
+      background: #ebe4d6;
+      border-left: 2.5px dashed #94a3b8;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    /* Physical Semicircular Ticket Tear Notches */
+    .bp-stub::before, .bp-stub::after {
+      content: ""; position: absolute; left: -12px; width: 22px; height: 22px;
+      border-radius: 50%; background: #060913;
+    }
+    .bp-stub::before { top: -11px; }
+    .bp-stub::after { bottom: -11px; }
+
+    .stub-header {
+      background: var(--amber); color: #0a0d14;
+      padding: 15px 18px 14px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px;
+      letter-spacing: 0.1em; text-align: center;
+      border-bottom: 4px solid #0d1320;
+    }
+    .stub-body {
+      padding: 18px 18px 16px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .stub-cta {
+      width: 100%; background: #0d1320; color: var(--amber);
+      border: 2px solid #0d1320; border-radius: 10px;
+      padding: 15px 14px; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px; font-weight: 900; letter-spacing: 0.08em;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(13, 19, 32, 0.3);
+      transition: transform 0.1s, background 0.12s;
+    }
+    .stub-cta:hover { transform: translateY(-2px); background: #172554; color: #fff; }
+    .stub-cta:disabled { opacity: 0.45; cursor: wait; transform: none; }
+    .stub-sec {
+      width: 100%; background: transparent; color: #0f172a;
+      border: 2px solid #0f172a; border-radius: 10px;
+      padding: 10px 12px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+      cursor: pointer; transition: background 0.12s;
+    }
+    .stub-sec:hover { background: rgba(15, 23, 42, 0.1); }
+    .stub-sec:disabled { opacity: 0.45; cursor: wait; }
+
+    /* Realistic Airport Barcode Strip */
+    .barcode {
+      height: 38px; width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #0f172a 0px, #0f172a 3px, transparent 3px, transparent 5px,
+        #0f172a 5px, #0f172a 6px, transparent 6px, transparent 10px,
+        #0f172a 10px, #0f172a 14px, transparent 14px, transparent 16px,
+        #0f172a 16px, #0f172a 18px, transparent 18px, transparent 22px
+      );
+      opacity: 0.85;
+    }
+    .barcode-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+      color: #475569; text-align: center; letter-spacing: 0.22em; margin-top: 3px;
+    }
+
+    /* Customs Stamp Rank Seal on End Pass */
+    .customs-seal {
+      width: 112px; height: 112px; border-radius: 50%;
+      border: 4px double #b91c1c; color: #b91c1c;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: rotate(-12deg); margin: 0 auto;
+      background: rgba(185, 28, 28, 0.06);
+      box-shadow: inset 0 0 0 2px rgba(185, 28, 28, 0.28);
+    }
+    .customs-seal small {
+      font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .customs-seal strong {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 52px; font-weight: 900; line-height: 0.88;
+    }
+    .end-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .end-cell {
+      background: var(--paper-dark); border: 1px solid #d6cec0; border-radius: 7px;
+      padding: 10px 6px; text-align: center;
+    }
+    .end-cell .n { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; line-height: 1; }
+    .end-cell .l { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; color: #64748b; margin-top: 3px; }
+
+    @media (max-width: 720px) {
+      .boarding-pass { grid-template-columns: 1fr; }
+      .bp-stub { border-left: none; border-top: 2.5px dashed #94a3b8; }
+      .bp-stub::before, .bp-stub::after { display: none; }
+      .airport-code { font-size: 38px; }
+      .flap-tile { width: 19px; height: 28px; font-size: 16px; }
+    }
   </style>
   <script type="importmap">
     {
@@ -228,107 +514,193 @@
 <body>
   <div id="canvas-wrap"></div>
 
-  <!-- Top Departure Board HUD -->
+  <!-- Fever X-Ray Corner Lock-On Frame -->
+  <div id="fever-frame">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+  </div>
+
+  <!-- Top Solari Split-Flap Airport Departure HUD -->
   <div id="hud">
-    <div class="board flight-badge">
-      <div class="flight-code">FLIGHT 2047</div>
-      <div class="flight-meta">
-        <div class="flight-title">CARRY-ON EXPRESS</div>
-        <div class="flight-sub" id="hud-bpm">TERMINAL 3 · 128 BPM · HYPER3D + ELEVENLABS</div>
+    <div class="solari-housing">
+      <div class="hud-row">
+        <div class="gate-plaque">
+          <small>GATE</small>
+          <strong>T3</strong>
+        </div>
+        <div class="flight-info">
+          <div class="flight-header">
+            <span>CARRY-ON EXPRESS</span>
+            <span class="beat-dot" id="beat-dot"></span>
+          </div>
+          <div class="flight-sub-row">
+            <span id="hud-bpm">FLT 2047 · 128 BPM</span>
+            <div class="eq-bars" id="eq-bars">
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flight-path">
+        <span>T3</span>
+        <div class="runway-track">
+          <div id="song-progress"></div>
+          <span id="plane-marker">✈</span>
+        </div>
+        <span>RWY</span>
       </div>
     </div>
-    <div class="board score-board">
-      <div class="stat">
-        <span class="stat-label">ACCURACY</span>
-        <span class="stat-val" id="acc-val">100%</span>
+
+    <div class="solari-housing score-housing">
+      <div class="mult-col">
+        <span class="flap-label" id="acc-val">ACC 100%</span>
+        <div class="mult-badge" id="mult-badge">1X SPEED</div>
+        <div class="gauge-segs" id="gauge-segs">
+          <div class="g-seg"></div><div class="g-seg"></div>
+          <div class="g-seg"></div><div class="g-seg"></div>
+        </div>
       </div>
-      <div class="stat">
-        <span class="stat-label">COMBO</span>
-        <span class="stat-val" id="combo-val">0</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">SCORE</span>
-        <span class="stat-val" id="score-val">000000</span>
+      <div class="flap-block">
+        <span class="flap-label">MILES · SCORE</span>
+        <div class="flap-digits" id="score-flaps">
+          <div class="flap-tile">0</div><div class="flap-tile">0</div>
+          <div class="flap-tile">0</div><div class="flap-tile">0</div>
+          <div class="flap-tile">0</div><div class="flap-tile">0</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Progress & Fever Status -->
-  <div id="progress-wrap">
-    <div class="bar-track"><div id="song-progress"></div></div>
-    <div id="fever-banner">BOARDING FEVER · 4X MULTIPLIER</div>
+  <!-- BOARDING FEVER Hazard Strip -->
+  <div id="fever-banner">✈ BOARDING FEVER · 4X MULTIPLIER ✈</div>
+
+  <!-- Right Floating Priority Baggage-Tag Combo Counter -->
+  <div id="combo-tag">
+    <div class="tag-hole"></div>
+    <div class="tag-head">PRIORITY</div>
+    <div id="combo-num">0</div>
+    <div class="tag-foot">COMBO</div>
   </div>
 
-  <!-- Center Judgment Callout -->
+  <!-- Kinetic Clearance Stamp -->
   <div id="judge-pop">PERFECT</div>
 
-  <!-- Airport PA Subtitle Bar -->
-  <div id="pa-ticker">PA · Attention passengers. Carry-On Express is now boarding!</div>
+  <!-- Airport PA LED Ticker -->
+  <div id="pa-ticker"><span class="pa-pill">PA</span><span id="pa-text">Attention passengers. Carry-On Express is now boarding!</span></div>
 
-  <!-- Interactive Controls Bar -->
+  <!-- Bottom Tactile Conveyor Deck Console -->
   <div id="controls-bar">
-    <button class="ctrl-btn" id="btn-l0" data-lane="0">A / ← LEFT</button>
-    <button class="ctrl-btn" id="btn-l1" data-lane="1">S / ↓ MID</button>
-    <button class="ctrl-btn" id="btn-l2" data-lane="2">D / → RIGHT</button>
-    <button class="ctrl-btn jump" id="btn-jump">SPACE JUMP</button>
-    <button class="ctrl-btn" id="btn-auto" title="Toggle Auto-Pilot">AUTO: OFF</button>
+    <button class="deck-btn" id="btn-l0" data-lane="0"><span class="kcap">A</span> LEFT</button>
+    <button class="deck-btn" id="btn-l1" data-lane="1"><span class="kcap">S</span> MID</button>
+    <button class="deck-btn" id="btn-l2" data-lane="2"><span class="kcap">D</span> RIGHT</button>
+    <button class="deck-btn jump" id="btn-jump"><span class="kcap">SPACE</span> JUMP</button>
+    <button class="deck-btn" id="btn-auto" title="Toggle Auto-Pilot Showcase">AUTO: OFF</button>
   </div>
 
-  <!-- Start Boarding Modal -->
+  <!-- Start Screen: Tactile Printed Airline Boarding Pass -->
   <div class="overlay" id="start-overlay">
-    <div class="card">
-      <div class="tag-row">
-        <span class="pill">CHROMA AWARDS S2 · MUSIC &amp; RHYTHM</span>
-        <span class="pill gold">HYPER3D RODIN 3D</span>
-        <span class="pill green">ELEVENLABS 3-TOOL AUDIO</span>
+    <div class="boarding-pass">
+      <div class="bp-main">
+        <div class="bp-header">
+          <div class="bp-airline">✈ CARRY-ON EXPRESS</div>
+          <div class="bp-class">CHROMA S2 · MUSIC &amp; RHYTHM</div>
+        </div>
+        <div class="bp-body">
+          <div class="route-row">
+            <div>
+              <div class="airport-code">TM3</div>
+              <div class="airport-sub">BAGGAGE CLAIM</div>
+            </div>
+            <div class="route-line">
+              <div class="route-dashes"><span class="route-plane">✈</span></div>
+              <div class="route-bpm">128 BPM · 3 LANES</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="airport-code">FVR</div>
+              <div class="airport-sub">BOARDING FEVER</div>
+            </div>
+          </div>
+
+          <p class="bp-desc">
+            Race your sticker-bombed suitcase down Midnight Terminal 3's neon conveyor.
+            Lock onto the <b>128 BPM</b> beat—glide through <b>X-Ray Gates</b>, leap over caution bars,
+            dodge rogue luggage trolleys, and trigger <b>BOARDING FEVER</b> as the jet swoops overhead.
+          </p>
+
+          <div class="bp-meta-grid">
+            <div class="bp-cell"><div class="lbl">LANE SWITCH</div><div class="val">A · S · D / ← →</div></div>
+            <div class="bp-cell"><div class="lbl">BEAT JUMP</div><div class="val">SPACE / ↑</div></div>
+            <div class="bp-cell"><div class="lbl">SHOWCASE</div><div class="val">KEY P · AUTO</div></div>
+          </div>
+
+          <div class="asset-stamps">
+            <span class="astamp amber">HYPER3D RODIN 2K PBR</span>
+            <span class="astamp">ELEVENLABS 3-TOOL AUDIO</span>
+            <span class="astamp ok" id="asset-count">LOADING 0/4 GLB</span>
+          </div>
+          <div id="load-status" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748b;">
+            Loading 4 Hyper3D Rodin .glb models &amp; ElevenLabs 128 BPM soundtrack...
+          </div>
+        </div>
       </div>
-      <h1>CARRY-ON EXPRESS</h1>
-      <p class="desc">
-        Race your sticker-bombed carry-on suitcase down Midnight Terminal 3's neon baggage conveyor!
-        Lock onto the <b>128 BPM</b> groove—glide through glowing <b>X-Ray Beat Gates</b>, leap over caution barriers,
-        dodge rogue luggage carts, and trigger <b>BOARDING FEVER</b> as the jet swoops overhead.
-      </p>
-      <div class="keys-grid">
-        <div><b>A / S / D</b> or <b>← / →</b> — Switch Conveyor Lane</div>
-        <div><b>SPACE</b> or <b>↑</b> — Beat Jump Over Barriers</div>
-        <div><b>P</b> — Toggle Auto-Pilot Showcase</div>
-        <div><b>TOUCH / CLICK</b> — Tap Bottom Lane Buttons</div>
-      </div>
-      <div class="btn-row">
-        <button class="primary-btn" id="btn-play" disabled>LOADING 3D TERMINAL...</button>
-        <button class="secondary-btn" id="btn-autoplay" disabled>AUTO-PILOT DEMO</button>
-      </div>
-      <div class="status-line">
-        <span id="load-status">Loading 4 Hyper3D Rodin PBR .glb assets &amp; ElevenLabs audio...</span>
-        <span id="asset-count">0 / 4 GLB</span>
+
+      <div class="bp-stub">
+        <div class="stub-header">BOARDING STUB</div>
+        <div class="stub-body">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#64748b;">FLIGHT / SEAT</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:#0d1320;">CX-2047 · 01A</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="stub-cta" id="btn-play" disabled>LOADING...</button>
+            <button class="stub-sec" id="btn-autoplay" disabled>AUTO-PILOT DEMO</button>
+          </div>
+          <div>
+            <div class="barcode"></div>
+            <div class="barcode-num">CX2047-T3-128BPM</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- End-of-Flight Boarding Pass Summary -->
+  <!-- End Screen: Customs-Stamped Arrival Boarding Pass -->
   <div class="overlay hidden" id="end-overlay">
-    <div class="card">
-      <div class="tag-row">
-        <span class="pill gold">BOARDING PASS · FLIGHT 2047 COMPLETE</span>
-        <span class="pill">CARRY-ON EXPRESS</span>
-      </div>
-      <div class="rank-box">
-        <div>
-          <div class="stat-label" style="font-size:12px;">FINAL SCORE</div>
-          <div id="final-score" style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;">000000</div>
-          <div id="final-sub" style="font-size:13px;color:#cbd5e1;margin-top:4px;">Max Combo: 0 · Accuracy: 100%</div>
+    <div class="boarding-pass">
+      <div class="bp-main">
+        <div class="bp-header">
+          <div class="bp-airline">✈ FLIGHT 2047 · ARRIVED</div>
+          <div class="bp-class">CARRY-ON EXPRESS</div>
         </div>
-        <div class="rank-letter" id="final-rank">S</div>
+        <div class="bp-body">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:#64748b;letter-spacing:0.12em;">TOTAL AIR MILES (SCORE)</div>
+            <div id="final-score" style="font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;line-height:0.92;color:#0d1320;">000000</div>
+            <div id="final-sub" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#475569;margin-top:4px;">Max Combo: 0 · Accuracy: 100%</div>
+          </div>
+          <div class="end-stats">
+            <div class="end-cell"><div class="n" id="res-perf" style="color:#059669;">0</div><div class="l">PERFECT</div></div>
+            <div class="end-cell"><div class="n" id="res-great" style="color:#0284c7;">0</div><div class="l">GREAT</div></div>
+            <div class="end-cell"><div class="n" id="res-miss" style="color:#e11d48;">0</div><div class="l">MISS</div></div>
+            <div class="end-cell"><div class="n" id="res-combo" style="color:#d97706;">0</div><div class="l">MAX COMBO</div></div>
+          </div>
+        </div>
       </div>
-      <div class="result-grid">
-        <div class="res-cell"><div class="n" id="res-perf" style="color:#34d399;">0</div><div class="l">PERFECT</div></div>
-        <div class="res-cell"><div class="n" id="res-great" style="color:#38bdf8;">0</div><div class="l">GREAT</div></div>
-        <div class="res-cell"><div class="n" id="res-miss" style="color:#fb7185;">0</div><div class="l">MISS</div></div>
-        <div class="res-cell"><div class="n" id="res-combo" style="color:#fde047;">0</div><div class="l">MAX COMBO</div></div>
-      </div>
-      <div class="btn-row">
-        <button class="primary-btn" id="btn-replay">FLY AGAIN</button>
-        <button class="secondary-btn" id="btn-replay-auto">WATCH AUTO-PILOT RUN</button>
+      <div class="bp-stub">
+        <div class="stub-header">CUSTOMS CLEARANCE</div>
+        <div class="stub-body">
+          <div class="customs-seal">
+            <small>FIRST CLASS</small>
+            <strong id="final-rank">S+</strong>
+            <small>CLEARED</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="stub-cta" id="btn-replay">NEXT FLIGHT ▸</button>
+            <button class="stub-sec" id="btn-replay-auto">AUTO-PILOT RUN</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

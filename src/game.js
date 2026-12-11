@@ -18,15 +18,23 @@ const GREAT_WIN = 0.205;        // Great window (±205ms)
 const JUMP_DURATION = 0.46;     // Crisp beat-locked jump arc (~1 beat at 128 BPM)
 const JUMP_HEIGHT = 1.95;
 
-// DOM elements
+// DOM elements (Solari Split-Flap HUD + Priority Baggage Tag + Live FFT EQ)
 const wrap = document.getElementById('canvas-wrap');
-const scoreEl = document.getElementById('score-val');
-const comboEl = document.getElementById('combo-val');
+const scoreFlaps = [...document.querySelectorAll('#score-flaps .flap-tile')];
+const comboTag = document.getElementById('combo-tag');
+const comboNumEl = document.getElementById('combo-num');
 const accEl = document.getElementById('acc-val');
+const multBadge = document.getElementById('mult-badge');
+const gaugeSegs = [...document.querySelectorAll('#gauge-segs .g-seg')];
 const progEl = document.getElementById('song-progress');
+const planeMarker = document.getElementById('plane-marker');
+const beatDot = document.getElementById('beat-dot');
+const eqBars = [...document.querySelectorAll('#eq-bars .eq-bar')];
 const feverBanner = document.getElementById('fever-banner');
+const feverFrame = document.getElementById('fever-frame');
 const judgePop = document.getElementById('judge-pop');
 const paTicker = document.getElementById('pa-ticker');
+const paText = document.getElementById('pa-text');
 const startOverlay = document.getElementById('start-overlay');
 const endOverlay = document.getElementById('end-overlay');
 const btnPlay = document.getElementById('btn-play');
@@ -34,6 +42,7 @@ const btnAutoplay = document.getElementById('btn-autoplay');
 const btnAutoToggle = document.getElementById('btn-auto');
 const loadStatus = document.getElementById('load-status');
 const assetCount = document.getElementById('asset-count');
+let prevScoreStr = '000000';
 
 // ----------------------------------------------------------------------------
 // 1. THREE.JS SCENE, RENDERER & MIDNIGHT TERMINAL 3 ARCHITECTURE
@@ -230,7 +239,7 @@ function loadGlb(key, path, rotY = 0, scaleMult = 1.0) {
         wrapper.add(root);
         models[key] = wrapper;
         loadedGlbCount++;
-        assetCount.textContent = `${loadedGlbCount} / 4 GLB`;
+        assetCount.textContent = loadedGlbCount === 4 ? '✓ 4/4 HYPER3D GLB READY' : `LOADING ${loadedGlbCount}/4 GLB`;
         resolve(true);
       },
       undefined,
@@ -332,6 +341,8 @@ function spawnBurst(x, y, z, colorHex, count = 18) {
 // 4. WEB AUDIO ENGINE (ElevenLabs Music v2.5 + SFX v3 + Airport PA TTS)
 // ----------------------------------------------------------------------------
 let audioCtx = null;
+let analyser = null;
+let fftData = null;
 const buffers = {};
 let musicSource = null;
 let songStartCtxTime = 0;
@@ -417,7 +428,7 @@ function playArcadeTone(type) {
 let paTimer = null;
 function triggerPA(bufKey, caption) {
   playBuffer(bufKey, 0.95);
-  paTicker.textContent = `PA · ${caption}`;
+  paText.textContent = caption;
   paTicker.classList.add('show');
   clearTimeout(paTimer);
   paTimer = setTimeout(() => paTicker.classList.remove('show'), 3600);
@@ -514,12 +525,44 @@ function buildEventMesh(ev) {
   return g;
 }
 
+let comboBumpTimer = null;
 function updateHUD() {
-  scoreEl.textContent = String(score).padStart(6, '0');
-  comboEl.textContent = combo > 1 ? `${combo}x` : `${combo}`;
+  // Mechanical Solari split-flap score tiles (tick-animate only changed digits!)
+  const s = String(score).padStart(6, '0').slice(-6);
+  for (let i = 0; i < 6; i++) {
+    const tile = scoreFlaps[i];
+    if (!tile) continue;
+    if (tile.textContent !== s[i]) {
+      tile.textContent = s[i];
+      tile.classList.remove('pop');
+      void tile.offsetWidth;
+      tile.classList.add('pop');
+    }
+    tile.classList.toggle('amber', feverActive);
+  }
+  prevScoreStr = s;
+
+  // Priority Baggage Tag Combo Counter
+  comboNumEl.textContent = String(combo);
+  comboTag.classList.toggle('visible', combo >= 2);
+  if (combo >= 2) {
+    comboTag.classList.add('bump');
+    clearTimeout(comboBumpTimer);
+    comboBumpTimer = setTimeout(() => comboTag.classList.remove('bump'), 95);
+  }
+
+  // Accuracy + 4-Segment Multiplier Gauge
   const total = perfects + greats + misses;
   const acc = total === 0 ? 100 : Math.round(((perfects + greats * 0.75) / total) * 100);
-  accEl.textContent = `${acc}%`;
+  accEl.textContent = `ACC ${acc}%`;
+  const mult = feverActive ? 4 : combo >= 25 ? 2 : 1;
+  multBadge.textContent = feverActive ? '4X FEVER' : `${mult}X SPEED`;
+  multBadge.classList.toggle('fever', feverActive);
+  const litSegs = feverActive ? 4 : Math.min(4, Math.floor(combo / 7));
+  gaugeSegs.forEach((seg, idx) => {
+    seg.classList.toggle('on', idx < litSegs && !feverActive);
+    seg.classList.toggle('fever', idx < litSegs && feverActive);
+  });
 }
 
 function setLane(laneIdx) {
@@ -559,6 +602,10 @@ function setAutoPilot(on) {
 async function initAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.72;
+    fftData = new Uint8Array(analyser.frequencyBinCount);
   }
   if (audioCtx.state === 'suspended') {
     await audioCtx.resume();
@@ -596,6 +643,7 @@ async function startGame(useAuto = false) {
   setLane(1);
   updateHUD();
   feverBanner.classList.remove('active');
+  feverFrame.classList.remove('active');
   startOverlay.classList.add('hidden');
   endOverlay.classList.add('hidden');
 
@@ -604,7 +652,7 @@ async function startGame(useAuto = false) {
   musicSource.buffer = buffers.track;
   const masterGain = audioCtx.createGain();
   masterGain.gain.value = 0.88;
-  musicSource.connect(masterGain).connect(audioCtx.destination);
+  musicSource.connect(masterGain).connect(analyser).connect(audioCtx.destination);
   songStartCtxTime = audioCtx.currentTime + 0.08;
   musicSource.start(songStartCtxTime);
 
@@ -615,6 +663,8 @@ async function startGame(useAuto = false) {
 function finishGame() {
   state = 'ended';
   feverBanner.classList.remove('active');
+  feverFrame.classList.remove('active');
+  comboTag.classList.remove('visible');
   const total = Math.max(1, perfects + greats + misses);
   const acc = Math.round(((perfects + greats * 0.75) / total) * 100);
   const rank = acc >= 95 ? 'S+' : acc >= 88 ? 'S' : acc >= 75 ? 'A' : acc >= 60 ? 'B' : 'C';
@@ -698,7 +748,9 @@ function animate(now) {
 
   const songT = audioCtx.currentTime - songStartCtxTime;
   const dur = beatmap.duration;
-  progEl.style.width = `${Math.max(0, Math.min(100, (songT / dur) * 100))}%`;
+  const pct = Math.max(0, Math.min(100, (songT / dur) * 100));
+  progEl.style.width = `${pct}%`;
+  planeMarker.style.left = `${pct}%`;
 
   if (songT >= dur) {
     finishGame();
@@ -709,13 +761,28 @@ function animate(now) {
   // Beat pulse (0..1 decaying sharply on every 128.31 BPM beat!)
   const beatPhase = ((songT - beatmap.phase) / beatmap.spb) % 1;
   const beatPulse = Math.pow(Math.max(0, 1 - (beatPhase < 0 ? beatPhase + 1 : beatPhase) * 2.4), 2);
+  if (beatDot) {
+    beatDot.style.transform = `scale(${(1 + beatPulse * 0.55).toFixed(2)})`;
+    beatDot.style.background = feverActive ? '#ffb800' : '#00e5ff';
+  }
+  // Live 7-bar Web Audio FFT Equalizer in Departure Board HUD!
+  if (analyser && fftData) {
+    analyser.getByteFrequencyData(fftData);
+    for (let i = 0; i < eqBars.length; i++) {
+      const v = fftData[i * 2 + 1] || 0;
+      const h = Math.max(3, Math.round((v / 255) * 15));
+      eqBars[i].style.height = `${h}px`;
+    }
+  }
 
   // Check BOARDING FEVER windows
   const inFever = beatmap.feverWindows.some((w) => songT >= w.start && songT <= w.end);
   if (inFever && !feverActive) {
     feverActive = true;
     feverBanner.classList.add('active');
+    feverFrame.classList.add('active');
     playArcadeTone('fever');
+    updateHUD();
     if (!paFlags.fever) {
       paFlags.fever = true;
       triggerPA('pa_fever', 'Boarding Fever! Cleared for takeoff!');
@@ -723,6 +790,8 @@ function animate(now) {
   } else if (!inFever && feverActive) {
     feverActive = false;
     feverBanner.classList.remove('active');
+    feverFrame.classList.remove('active');
+    updateHUD();
   }
 
   // Animate conveyor belt & terminal ceiling arches synced to speed
@@ -925,7 +994,7 @@ function animate(now) {
 async function boot() {
   const bmRes = await fetch('./beatmap.json');
   beatmap = await bmRes.json();
-  document.getElementById('hud-bpm').textContent = `TERMINAL 3 · ${Math.round(beatmap.bpm)} BPM · HYPER3D + ELEVENLABS`;
+  document.getElementById('hud-bpm').textContent = `FLT 2047 · ${Math.round(beatmap.bpm)} BPM`;
 
   // Load all 4 Blender-prepped Hyper3D Rodin 2K PBR .glb assets in parallel!
   await Promise.all([
@@ -944,7 +1013,7 @@ async function boot() {
   loadStatus.textContent = loadedGlbCount === 4
     ? 'All 4 Hyper3D Rodin 2K PBR 3D models & ElevenLabs audio ready!'
     : `${loadedGlbCount}/4 Hyper3D GLB models loaded · Ready for takeoff!`;
-  btnPlay.textContent = 'START FLIGHT (PLAY)';
+  btnPlay.textContent = 'BOARD FLIGHT ▸';
   btnPlay.disabled = false;
   btnAutoplay.disabled = false;
   state = 'menu';
